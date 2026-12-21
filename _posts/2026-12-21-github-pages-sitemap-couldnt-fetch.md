@@ -186,7 +186,14 @@ contain the requested file.
 
 Repeat for each page you want indexed.
 
-There's a daily limit per property. Google doesn't publish the number, but it's commonly reported as around 10 URLs. That's enough for a small site that adds a few pages a month. Pages that are linked from your other pages will also be found by normal crawling eventually, just more slowly.
+There's a daily limit per property. Google doesn't publish the number, but it's commonly reported as around 10 URLs. Go over it and you get this:
+
+<figure>
+  <img src="/assets/images/posts/github-pages-sitemap-couldnt-fetch/request-indexing-quota.png" alt="Search Console dialog titled Quota Exceeded, reading: Sorry, we couldn't process this request because you've exceeded your daily quota. Please try submitting this again tomorrow. A Dismiss button is below." />
+  <figcaption>Nothing is wrong with the page. Try the same request again the next day.</figcaption>
+</figure>
+
+The limit is still enough for a small site that adds a few pages a month. Pages that are linked from your other pages will also be found by normal crawling eventually, just more slowly.
 
 ### Option B: Move to a custom domain
 
