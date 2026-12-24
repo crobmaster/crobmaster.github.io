@@ -174,7 +174,46 @@ main {
 
 .apps-preview .btn-play:hover { opacity: 0.85; }
 
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.category-filter[hidden] { display: none; }
+
+.filter-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #2f7f99;
+  background: #fff;
+  border: 1px solid #bfe0ea;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.filter-btn:hover { background: #eaf5f8; }
+
+.filter-btn.is-active {
+  background: #2f7f99;
+  border-color: #2f7f99;
+  color: #fff;
+}
+
+.filter-count {
+  font-weight: 400;
+  opacity: 0.75;
+  margin-left: 2px;
+}
+
 .post-list { list-style: none; }
+
+.post-list li[hidden] { display: none; }
 
 .post-list li {
   padding: 20px 0;

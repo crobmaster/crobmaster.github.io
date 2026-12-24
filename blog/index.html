@@ -10,14 +10,22 @@ permalink: /blog/
 
 {% include apps-preview.html %}
 
+{% assign category_pairs = site.categories | sort %}
+<div class="category-filter" role="group" aria-label="Filter posts by category" hidden>
+  <button type="button" class="filter-btn is-active" data-category="" aria-pressed="true">All <span class="filter-count">{{ site.posts.size }}</span></button>
+  {% for category in category_pairs %}
+  <button type="button" class="filter-btn" data-category="{{ category[0] | slugify }}" aria-pressed="false">{{ category[0] }} <span class="filter-count">{{ category[1].size }}</span></button>
+  {% endfor %}
+</div>
+
 <ul class="post-list">
   {% for post in site.posts %}
-  <li>
+  <li data-categories="{% for category in post.categories %}{{ category | slugify }} {% endfor %}">
     <span class="post-date">{{ post.date | date: "%B %-d, %Y" }}</span>
     <a class="post-title-link" href="{{ post.url }}">{{ post.title }}</a>
     {% if post.categories.size > 0 %}
       {% for category in post.categories %}
-      <a class="category-badge" href="/blog/categories/#{{ category | slugify }}">{{ category }}</a>
+      <a class="category-badge" href="/blog/categories/#{{ category | slugify }}" data-category="{{ category | slugify }}">{{ category }}</a>
       {% endfor %}
     {% endif %}
     <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
@@ -26,3 +34,52 @@ permalink: /blog/
   <li>No posts yet — check back soon.</li>
   {% endfor %}
 </ul>
+
+<script>
+(function () {
+  var bar = document.querySelector('.category-filter');
+  if (!bar) return;
+  var buttons = bar.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.post-list li[data-categories]');
+
+  function apply(slug, updateUrl) {
+    var known = false;
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-category') === slug;
+      if (on) known = true;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (!known) return apply('', updateUrl);
+    items.forEach(function (li) {
+      var cats = li.getAttribute('data-categories').split(' ');
+      li.hidden = slug !== '' && cats.indexOf(slug) === -1;
+    });
+    if (updateUrl) {
+      var url = new URL(window.location.href);
+      if (slug) url.searchParams.set('category', slug);
+      else url.searchParams.delete('category');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.getAttribute('data-category'), true);
+    });
+  });
+
+  document.querySelectorAll('.post-list .category-badge[data-category]').forEach(function (badge) {
+    badge.addEventListener('click', function (e) {
+      e.preventDefault();
+      apply(badge.getAttribute('data-category'), true);
+      if (bar.getBoundingClientRect().top < 0) {
+        bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  bar.hidden = false;
+  apply(new URLSearchParams(window.location.search).get('category') || '', false);
+})();
+</script>
